@@ -1,9 +1,11 @@
+
 name: Build MyBlog Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
+      - 'MyBlog-1.3.0-clean.zip'
       - 'MyBlog-Android-Source.zip'
       - 'MyBlog-Android-Source-Fixed.zip'
       - '.github/workflows/android.yml'
@@ -20,7 +22,10 @@ jobs:
 
       - name: Extract project source
         run: |
-          if [ -f MyBlog-Android-Source-Fixed.zip ]; then
+          if [ -f MyBlog-1.3.0-clean.zip ]; then
+            mkdir -p myblog
+            unzip -q MyBlog-1.3.0-clean.zip -d myblog
+          elif [ -f MyBlog-Android-Source-Fixed.zip ]; then
             unzip -q MyBlog-Android-Source-Fixed.zip
           else
             unzip -q MyBlog-Android-Source.zip
@@ -45,6 +50,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MyBlog-debug-apk
+          name: MyBlog-1.3.0-debug-apk
           path: myblog/android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
