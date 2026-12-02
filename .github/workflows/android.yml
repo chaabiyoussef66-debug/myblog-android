@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MyBlog-1.4.0-test-clean.zip'
+      - 'MyBlog-1.4.0-release-source.zip'
       - '.github/workflows/android.yml'
 
 permissions:
@@ -19,9 +19,9 @@ jobs:
 
       - name: Extract project source
         run: |
-          test -f MyBlog-1.4.0-test-clean.zip
+          test -f MyBlog-1.4.0-release-source.zip
           mkdir -p myblog
-          unzip -q MyBlog-1.4.0-test-clean.zip -d myblog
+          unzip -q MyBlog-1.4.0-release-source.zip -d myblog
           if [ ! -f myblog/android-app/app/build.gradle ]; then
             SOURCE_GRADLE="$(find myblog -path '*/android-app/app/build.gradle' -print -quit)"
             test -n "$SOURCE_GRADLE"
